@@ -1,0 +1,72 @@
+/* ============================================================
+   UniLib — Design Tokens
+   ============================================================ */
+:root {
+  /* Colors */
+  --blue:    #F59E0B; /* Primary Gold/Amber */
+  --indigo:  #D97706; /* Medium Gold/Amber */
+  --purple:  #B45309; /* Deep Gold/Bronze */
+  --emerald: #10B981;
+  --amber:   #FFB300;
+  --rose:    #F43F5E;
+
+  /* Surfaces — Light */
+  --bg:         #FAF8F5; /* Warm background */
+  --surface:    #FFFFFF;
+  --surface-2:  #F0EDE6;
+  --border:     rgba(45,35,25,0.10);
+  --border-md:  rgba(45,35,25,0.18);
+
+  /* Ink — Light */
+  --ink-900: #1C160E;
+  --ink-600: #42392E;
+  --ink-400: #756B5C;
+
+  /* Gradients */
+  --grad: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #B45309 100%);
+
+  /* Radius */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(45,35,25,.06);
+  --shadow-sm: 0 3px 10px rgba(45,35,25,.08), 0 1px 3px rgba(45,35,25,.04);
+  --shadow-md: 0 10px 30px rgba(45,35,25,.10), 0 2px 6px rgba(45,35,25,.06);
+  --shadow-lg: 0 25px 64px rgba(45,35,25,.12), 0 4px 16px rgba(45,35,25,.06);
+  --shadow-blue: 0 0 0 3px rgba(245,158,11,.22);
+  --shadow-glow: 0 0 28px rgba(245,158,11,.30);
+
+  /* Motion */
+  --ease:      cubic-bezier(.22,1,.36,1);
+  --ease-back: cubic-bezier(.34,1.56,.64,1);
+  --fast:  150ms;
+  --base:  260ms;
+  --slow:  480ms;
+
+  /* Z-index */
+  --z-progress: 1300;
+  --z-toast:    1200;
+  --z-modal:    1100;
+  --z-nav:      1000;
+  --z-sidebar:  100;
+}
+
+/* Dark overrides */
+.theme-dark {
+  --bg:        #0b090e; /* Matches the login dark space obsidian color */
+  --surface:   rgba(255,255,255,.04);
+  --surface-2: rgba(255,255,255,.08);
+  --border:    rgba(255,255,255,.10);
+  --border-md: rgba(255,255,255,.20);
+  --ink-900:   #FFFFFF;
+  --ink-600:   rgba(232,234,246,.82);
+  --ink-400:   rgba(232,234,246,.50);
+  --shadow-sm: 0 3px 10px rgba(0,0,0,.35);
+  --shadow-md: 0 10px 30px rgba(0,0,0,.45);
+  --shadow-lg: 0 25px 60px rgba(0,0,0,.60);
+}

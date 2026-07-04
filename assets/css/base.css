@@ -1,0 +1,122 @@
+/* ============================================================
+   UniLib — Base & Global Styles
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+html { font-size:16px; scroll-behavior:smooth; overflow-x: hidden; }
+
+body {
+  font-family:'Inter',system-ui,sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 0%, rgba(245, 158, 11, 0.035) 0, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(217, 119, 6, 0.02) 0, transparent 60%);
+  background-attachment: fixed;
+  color:var(--ink-900);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  transition: background var(--base) var(--ease), color var(--base) var(--ease);
+  animation: page-in .45s var(--ease) both;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(45, 35, 25, 0.04) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity var(--base) var(--ease);
+}
+.theme-dark body::before {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1.2px, transparent 1.2px);
+}
+@keyframes page-in {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.theme-dark { 
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 0%,  rgba(245, 158, 11, 0.06) 0, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(217, 119, 6, 0.04) 0, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5,h6 {
+  font-family:'Sora',sans-serif;
+  font-weight:700;
+  line-height:1.18;
+  letter-spacing:-.025em;
+  color:var(--ink-900);
+}
+h1 { font-size:clamp(2.25rem,4.5vw,3.75rem); }
+h2 { font-size:clamp(1.75rem,3vw,2.5rem); }
+h3 { font-size:1.5rem; }
+h4 { font-size:1.25rem; }
+h5 { font-size:1.0625rem; }
+h6 { font-size:.9375rem; }
+
+p { font-size:.9375rem; color:var(--ink-600); line-height:1.7; }
+small { font-size:.8125rem; }
+a { color:var(--blue); text-decoration:none; transition:color var(--fast) var(--ease); }
+a:hover { color:var(--indigo); }
+
+.mono { font-family:'JetBrains Mono',monospace; letter-spacing:.02em; }
+
+/* ── Glass surface ── */
+.glass {
+  background:rgba(255,255,255,.60);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+}
+.theme-dark .glass {
+  background:rgba(14,18,36,.65);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 4px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ── Scroll-reveal ── */
+.scroll-reveal {
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+  will-change: transform, opacity;
+}
+.scroll-reveal.from-left  { transform:translateX(-20px); }
+.scroll-reveal.from-right { transform:translateX(20px); }
+.scroll-reveal.revealed   { opacity:1; transform:translate(0,0); }
+
+/* ── Gradient text helper ── */
+.gradient-text {
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* ── Selection ── */
+::selection { background:rgba(79,110,247,.18); color:var(--blue); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(15,18,34,.15); border-radius:var(--r-full); }
+.theme-dark ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.14); }
+
+/* ── Focus ── */
+:focus-visible { outline:none; box-shadow:var(--shadow-blue); }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+  body { animation:none; }
+}

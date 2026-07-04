@@ -1,0 +1,158 @@
+/* ============================================================
+   UniLib — Catalog & Book Detail
+   ============================================================ */
+.catalog-container { padding:100px 24px 80px; max-width:1280px; margin:0 auto; }
+.catalog-header { margin-bottom:28px; }
+
+/* ── Sticky Filters Bar ── */
+.filters-bar {
+  position:sticky; top:84px; z-index:98;
+  display:flex; flex-wrap:wrap; gap:14px;
+  align-items:center; justify-content:space-between;
+  padding:1.125rem 1.375rem; margin-bottom:20px;
+  transition:box-shadow var(--base) var(--ease);
+}
+.filters-bar.pinned { box-shadow:var(--shadow-md); }
+.filter-left { display:flex; flex-wrap:wrap; gap:12px; align-items:center; flex:1; min-width:240px; }
+.filter-right { display:flex; align-items:center; gap:12px; }
+
+.filter-search-wrapper { position:relative; flex:1; max-width:380px; min-width:200px; }
+.filter-search-input {
+  width:100%; padding:.6rem 2.4rem .6rem 1rem;
+  font-family:'Inter',sans-serif; font-size:.875rem;
+  background:rgba(255,255,255,.7); border:1.5px solid var(--border-md);
+  border-radius:var(--r-full); color:var(--ink-900);
+  transition:border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.theme-dark .filter-search-input { background:rgba(255,255,255,.06); border-color:var(--border-md); color:var(--ink-900); }
+.filter-search-input::placeholder { color:var(--ink-400); }
+.filter-search-input:focus { outline:none; background:#fff; border-color:var(--blue); box-shadow:var(--shadow-blue); }
+.theme-dark .filter-search-input:focus { background:rgba(14,18,36,.9); }
+.filter-search-icon { position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:var(--ink-400); pointer-events:none; transition:color var(--fast) var(--ease); }
+.filter-search-input:focus ~ .filter-search-icon { color:var(--blue); }
+
+.filter-select {
+  font-family:'Inter',sans-serif; font-size:.875rem;
+  padding:.6rem 2rem .6rem .875rem;
+  background:rgba(255,255,255,.7); border:1.5px solid var(--border-md);
+  border-radius:var(--r-md); color:var(--ink-900); cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right .6rem center;
+  transition:border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.theme-dark .filter-select { background-color:rgba(255,255,255,.06); border-color:var(--border-md); color:var(--ink-900); }
+.filter-select:focus { outline:none; border-color:var(--blue); box-shadow:var(--shadow-blue); }
+
+/* ── Category Chips ── */
+.category-chips-bar { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:28px; scrollbar-width:none; }
+.category-chips-bar::-webkit-scrollbar { display:none; }
+.category-chip {
+  display:inline-flex; align-items:center; gap:5px; padding:.42rem 1.125rem;
+  background:rgba(255,255,255,.65); border:1.5px solid var(--border);
+  border-radius:var(--r-full); font-size:.875rem; font-weight:500; color:var(--ink-600);
+  cursor:pointer; white-space:nowrap; text-decoration:none;
+  transition:all var(--base) var(--ease-back);
+}
+.theme-dark .category-chip { background:rgba(255,255,255,.06); }
+.category-chip:hover { background:rgba(255,255,255,.95); border-color:rgba(79,110,247,.3); color:var(--blue); transform:translateY(-2px); box-shadow:var(--shadow-xs); }
+.theme-dark .category-chip:hover { background:rgba(79,110,247,.1); }
+.category-chip.active { background:var(--grad); border-color:transparent; color:#fff; box-shadow:var(--shadow-sm), 0 0 12px rgba(79,110,247,.28); transform:none; }
+
+/* ── Search Suggestions ── */
+.search-suggestions {
+  position:absolute; top:calc(100% + 8px); left:0; right:0;
+  max-height:360px; overflow-y:auto; z-index:200; padding:8px;
+  display:none; border-radius:var(--r-lg);
+  background: rgba(255,255,255,0.94); border: 1px solid var(--border-md);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  animation:suggestions-in var(--base) var(--ease-back);
+}
+.theme-dark .search-suggestions {
+  background: rgba(14, 18, 36, 0.96); border-color: rgba(255,255,255,0.12);
+}
+.search-suggestions.active { display:block; }
+@keyframes suggestions-in { from{ opacity:0; transform:translateY(-6px) scaleY(.95); transform-origin:top; } to{ opacity:1; transform:translateY(0) scaleY(1); } }
+
+.suggestion-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 8px 12px; border-radius:var(--r-sm); cursor:pointer;
+  transition:background var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.suggestion-item:hover { background:rgba(79,110,247,.08); transform:translateX(4px); }
+.theme-dark .suggestion-item:hover { background:rgba(255,255,255,.08); }
+
+.suggestion-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.suggestion-cover {
+  width: 32px; height: 46px; border-radius: var(--r-xs);
+  object-fit: cover; box-shadow: var(--shadow-xs); flex-shrink: 0;
+}
+.suggestion-cover-fallback {
+  width: 32px; height: 46px; border-radius: var(--r-xs);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--grad); color: #fff; font-size: 10px; font-weight: 700;
+  flex-shrink: 0;
+}
+.suggestion-info { min-width: 0; flex: 1; text-align: left; }
+.suggestion-title {
+  font-size: .875rem; font-weight: 600; color: var(--ink-900);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.suggestion-meta {
+  display: flex; align-items: center; gap: 6px; font-size: .75rem;
+  color: var(--ink-400); margin-top: 2px;
+}
+.suggestion-divider { color: var(--ink-400); opacity: 0.5; }
+.suggestion-right { flex-shrink: 0; }
+.suggestion-empty { padding:14px; text-align:center; font-size:.875rem; color:var(--ink-400); }
+
+/* ── Empty State ── */
+.empty-catalog-state { text-align:center; padding:72px 24px; animation:empty-in .5s var(--ease-back) both; }
+@keyframes empty-in { from{ opacity:0; transform:scale(.93) translateY(14px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.empty-state-illustration { width:150px; height:130px; margin:0 auto 20px; animation:empty-float 5s ease-in-out infinite; }
+@keyframes empty-float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+.empty-state-icon { color:var(--ink-400); opacity:.5; margin-bottom:14px; }
+
+/* ── Pagination ── */
+.pagination-container { display:flex; justify-content:center; align-items:center; gap:7px; margin-top:44px; }
+.pagination-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px; height:38px; border-radius:var(--r-full);
+  font-size:.875rem; font-weight:500; color:var(--ink-600); text-decoration:none;
+  border:1.5px solid var(--border);
+  transition:all var(--base) var(--ease-back);
+}
+.pagination-btn:hover:not(.disabled) { border-color:rgba(79,110,247,.35); color:var(--blue); transform:scale(1.08); }
+.pagination-btn.active { background:var(--grad); border-color:transparent; color:#fff; }
+.pagination-btn.disabled { opacity:.3; cursor:not-allowed; pointer-events:none; }
+
+/* ── Book Detail ── */
+.detail-columns { display:grid; grid-template-columns:300px 1fr; gap:44px; align-items:start; }
+@media(max-width:768px){ .detail-columns { grid-template-columns:1fr; gap:28px; } }
+.detail-cover-pane { position:sticky; top:100px; }
+@media(max-width:768px){ .detail-cover-pane { position:static; max-width:240px; margin:0 auto; } }
+.detail-cover-card {
+  width:100%; aspect-ratio:2/3; border-radius:var(--r-lg); overflow:hidden;
+  box-shadow:var(--shadow-md), 0 0 40px rgba(79,110,247,.1);
+  background:linear-gradient(135deg,var(--bg),rgba(79,110,247,.05));
+  transition:transform var(--base) var(--ease-back), box-shadow var(--base) var(--ease);
+}
+.detail-cover-card:hover { transform:scale(1.02) rotate(.5deg); box-shadow:var(--shadow-lg), 0 0 56px rgba(79,110,247,.2); }
+.detail-cover-img { width:100%; height:100%; object-fit:cover; }
+.detail-meta-pane { display:flex; flex-direction:column; }
+.detail-category { font-size:.8125rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:.08em; margin-bottom:7px; }
+.detail-title { font-size:clamp(1.75rem,3vw,2.25rem); line-height:1.2; margin-bottom:7px; }
+.detail-author { font-size:1.0625rem; color:var(--ink-600); margin-bottom:28px; }
+.biblio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:28px; }
+.biblio-block { padding:.875rem 1rem; border-radius:var(--r-md); transition:transform var(--fast) var(--ease-back); }
+.biblio-block:hover { transform:translateY(-3px); }
+.biblio-label { font-size:.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-400); margin-bottom:5px; }
+.biblio-value { font-family:'JetBrains Mono',monospace; font-size:.875rem; font-weight:500; color:var(--ink-900); }
+.detail-description { font-size:.9375rem; line-height:1.75; margin-bottom:32px; }
+.detail-description p { color:var(--ink-600); margin:0; }
+.detail-borrow-section {
+  display:flex; align-items:center; gap:20px; padding:20px;
+  border-radius:var(--r-xl); flex-wrap:wrap;
+}
+@media(max-width:480px){ .detail-borrow-section { flex-direction:column; align-items:stretch; text-align:center; } }
